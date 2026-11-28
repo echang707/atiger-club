@@ -582,6 +582,24 @@ export const events: TigerEvent[] = [
       "A holiday edition of Creative Café Social at Postern Coffee. Make your own ornaments, sip on something warm, and meet new people in a relaxed, creative setting. No experience needed — ornament-making supplies provided while supplies last.",
     image: "/images/ornament-making.png",
   },
+  {
+    kind: "collab",
+    presentedBy: "Atlanta Pen Pushers & Made for Belonging",
+    time: "2pm",
+    id: "english-avenue-sketchwalk",
+    startsAt: "2026-12-13T14:00:00-05:00",
+    title: "Atlanta Sketchwalk: Historic English Avenue School",
+    medium: "Create",
+    city: "Atlanta",
+    date: "Dec 13",
+    month: "DEC",
+    day: "13",
+    location: "English Avenue School, Atlanta",
+    address: "627 English Ave NW, Atlanta, GA",
+    description:
+      "Discover Atlanta through art, history, and community. Join Tiger Club and Atlanta Pen Pushers for an afternoon of urban sketching at the historic English Avenue School, on the 66th anniversary of the racially motivated bombing that took place there in 1960. This is an opportunity to connect with fellow creatives, learn more about our city's past, and appreciate the stories held within its historic spaces. Please bring a pen and some kind of notebook or sketchbook! We usually have extra pens and paper if anyone forgets theirs.",
+    image: "/images/english-avenue-sketchwalk.png",
+  },
 ];
 
 export type Memory = {
