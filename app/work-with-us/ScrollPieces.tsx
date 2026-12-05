@@ -40,7 +40,7 @@ export function Pillars({
           style={{ height: still ? "100%" : fill }}
           className="absolute left-[5px] top-3 w-px bg-tiger-fill"
         />
-        <ol className="grid gap-16 md:gap-28 md:py-10">
+        <ol className="grid gap-12 md:gap-20 md:py-6">
           {pillars.map((p, i) => (
             <PillarItem key={p.name} p={p} i={i} still={!!still} />
           ))}
@@ -101,7 +101,7 @@ export function Flow({
   const barY = useTransform(scrollYProgress, [0.75, 0.9], [16, 0]);
 
   return (
-    <div ref={ref} className={still ? "" : "relative h-[260vh]"}>
+    <div ref={ref} className={still ? "" : "relative h-[200vh]"}>
       <div className={still ? "" : "sticky top-0 flex h-svh flex-col justify-center pt-16"}>
         <div className="mx-auto w-full max-w-content px-6 md:px-10">
           {heading}
@@ -165,7 +165,7 @@ function FlowStep({
       <p className="font-mono text-xs uppercase tracking-wideish text-ink/40">0{i + 1}</p>
       <motion.p
         style={still ? undefined : { color }}
-        className="mt-1 font-display text-2xl leading-tight text-ink md:text-[2rem]"
+        className="mt-1 font-display text-2xl leading-tight text-ink md:text-[2.6rem]"
       >
         {label}
       </motion.p>
@@ -225,7 +225,6 @@ export function PhotoDrift({ photos }: { photos: { src: string; caption: string 
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl ring-1 ring-ink/10">
               <Image src={p.src} alt={p.caption} fill sizes="(min-width:1024px) 30vw, 68vw" className="object-cover" />
             </div>
-            <p className="mt-2 font-mono text-[11px] uppercase tracking-wideish text-ink/45">{p.caption}</p>
           </li>
         ))}
       </motion.ul>

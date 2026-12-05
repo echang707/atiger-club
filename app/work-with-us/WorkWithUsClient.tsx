@@ -97,16 +97,14 @@ export default function WorkWithUsClient() {
     <main className="pt-28 md:pt-20 pb-24">
       {/* 1. Hero */}
       <section className="max-w-content mx-auto px-6 md:px-10">
-        <div className="grid gap-10 pt-6 md:pt-14 lg:grid-cols-[1.4fr_1fr] lg:items-center lg:gap-16">
-          <motion.div {...rise} className="max-w-3xl">
+        <div className="grid gap-10 md:pt-6 lg:grid-cols-2 lg:items-center lg:gap-16">
+          <motion.div {...rise}>
             <p className={EYEBROW}>work with us</p>
             <h1 className="font-display text-[2.6rem] md:text-6xl text-ink leading-[1.05]">
               building stronger businesses through human connection.
             </h1>
-            <p className="text-ink/70 mt-6 text-base md:text-lg max-w-xl">
-              We help organizations build real communities, strengthen their
-              brands and grow for the long run, through in-person experiences,
-              lasting relationships and smart use of technology.
+            <p className="text-ink/70 mt-5 text-base md:text-lg">
+              Experiences that bring people in. Relationships that bring them back.
             </p>
             <a
               href="#build"
@@ -116,19 +114,19 @@ export default function WorkWithUsClient() {
             </a>
           </motion.div>
 
-          <motion.figure {...rise} className="w-full max-w-sm lg:justify-self-end">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl ring-1 ring-ink/10 lg:aspect-[4/5]">
+          <motion.figure {...rise} className="w-full max-w-lg lg:justify-self-end">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl ring-1 ring-ink/10">
               <Image
                 src="/images/wwu-bite-club.webp"
-                alt="A long table of Tiger Club members sharing dinner at Bite of Korea"
+                alt="A full table of Tiger Club members at Bite of Korea, one of our partner venues"
                 fill
                 priority
-                sizes="(min-width:1024px) 24rem, 100vw"
+                sizes="(min-width:1024px) 32rem, 100vw"
                 className="object-cover"
               />
             </div>
             <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-wideish text-ink/45">
-              Bite Club · Bite of Korea, Atlanta
+              Partner venue · Bite of Korea
             </figcaption>
           </motion.figure>
         </div>
@@ -142,16 +140,8 @@ export default function WorkWithUsClient() {
             heading={
               <>
                 <p className={EYEBROW}>our approach</p>
-                <h2 className={H2}>social infrastructure, built in three layers.</h2>
-                <p className="text-ink/70 mt-4 text-base md:text-lg max-w-md">
-                  Life is better together. We build the things that make
-                  &ldquo;together&rdquo; happen, and keep happening.
-                </p>
-                <p className="mt-6 max-w-md text-ink/55 text-[15px]">
-                  One system, not three services. Experiences start
-                  relationships, relationships make what we learn meaningful,
-                  and what we learn shapes the next experience.
-                </p>
+                <h2 className={H2}>three layers, one system.</h2>
+                <p className="text-ink/60 mt-4 text-base md:text-lg">Life is better together.</p>
               </>
             }
           />
@@ -159,57 +149,44 @@ export default function WorkWithUsClient() {
       </section>
 
       {/* 3. From connection to growth (pins while the steps light up) */}
-      <section className="mt-20 md:mt-28 border-t border-ink/10">
+      <section className="mt-16 md:mt-20 border-t border-ink/10">
         <Flow
           steps={FLOW}
           heading={
-            <div className="max-w-2xl">
-              <p className={EYEBROW}>from connection to growth</p>
-              <h2 className={H2}>more than bringing people through your doors.</h2>
-              <p className="text-ink/70 mt-4 text-base md:text-lg">
-                We help you understand the people who show up, build
-                relationships with them and give them real reasons to keep
-                coming back.
-              </p>
-            </div>
+            <>
+              <p className={EYEBROW}>how it works</p>
+              <h2 className={H2}>from connection to growth.</h2>
+            </>
           }
           underneath={
-            <div className="flex items-center gap-3 rounded-2xl md:rounded-full border border-dashed border-ink/25 px-5 py-3 text-[14px] text-ink/65">
-              <span aria-hidden="true" className="text-tiger-text text-lg leading-none">↻</span>
-              <span>
-                Data, AI and automation run underneath, learning from each step
-                and improving the next.
-              </span>
-            </div>
+            <>
+              <p className="flex items-center gap-3 text-[15px] text-ink/60">
+                <span aria-hidden="true" className="text-tiger-text text-lg leading-none">↻</span>
+                Data, AI and automation improve every step.
+              </p>
+              <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3 border-t border-ink/10 pt-8 font-display text-lg md:mt-14 md:text-xl text-ink">
+                {OUTCOMES.map((o) => (
+                  <li key={o} className="flex items-center gap-2">
+                    <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-tiger-fill" />
+                    {o}
+                  </li>
+                ))}
+              </ul>
+            </>
           }
         />
-        <div className="max-w-content mx-auto px-6 md:px-10">
-          <dl className="grid grid-cols-2 gap-x-6 gap-y-6 border-t border-ink/10 pt-8 md:grid-cols-4">
-            {OUTCOMES.map((o, i) => (
-              <motion.div key={o.name} {...rise} transition={{ ...rise.transition, delay: i * 0.06 }}>
-                <dt className="font-display text-lg md:text-xl text-ink">{o.name}</dt>
-                <dd className="mt-1 text-[14px] text-ink/55">{o.line}</dd>
-              </motion.div>
-            ))}
-          </dl>
-        </div>
       </section>
 
-      {/* 4. Built for organizations of all kinds */}
+      {/* 4. Who we work with */}
       <section className={SECTION}>
         <div className="max-w-content mx-auto px-6 md:px-10">
-          <p className={EYEBROW}>built for organizations of all kinds</p>
+          <p className={EYEBROW}>who we work with</p>
           <WordReveal
             items={ORGS}
-            className="font-display text-3xl md:text-5xl text-ink leading-snug max-w-5xl"
+            className="font-display text-2xl md:text-4xl text-ink leading-snug max-w-4xl"
           />
-          <p className="mt-8 max-w-2xl text-ink/70 text-base md:text-lg">
-            Whatever you are, stronger relationships make a stronger
-            organization. We shape the work around your audience, your goals
-            and your community.
-          </p>
         </div>
-        <div className="mt-16 md:mt-24">
+        <div className="mt-12 md:mt-16">
           <PhotoDrift photos={DRIFT} />
         </div>
       </section>
@@ -223,9 +200,7 @@ export default function WorkWithUsClient() {
               let&rsquo;s build something people want to be part of.
             </h2>
             <p className="text-ink/70 mt-4 text-base md:text-lg">
-              Bringing an idea to life, building a community around your brand,
-              or finding new ways to grow: whatever it is, we&rsquo;d love to
-              hear from you.
+              Tell us what you have in mind.
             </p>
           </motion.div>
 
@@ -361,7 +336,7 @@ export default function WorkWithUsClient() {
 
 const EYEBROW = "font-mono text-xs tracking-wideish uppercase text-tiger-text mb-3";
 const H2 = "font-display text-3xl md:text-5xl text-ink leading-tight";
-const SECTION = "mt-20 md:mt-28 border-t border-ink/10 pt-16 md:pt-24";
+const SECTION = "mt-16 md:mt-20 border-t border-ink/10 pt-14 md:pt-20";
 const INPUT =
   "rounded-xl border border-ink/15 bg-paper-dim/60 px-4 py-3 text-ink outline-none transition-colors focus:border-tiger";
 
@@ -374,35 +349,25 @@ const rise = {
 
 const PILLARS = [
   {
-    name: "Experience infrastructure",
+    name: "Experiences",
     line: "Bring people together.",
-    body: "In-person experiences and activations that introduce new people to your brand, spark real connections and bring your spaces to life.",
+    body: "Events and activations that bring new people into your space.",
   },
   {
-    name: "Relationship infrastructure",
-    line: "Give people a reason to return.",
-    body: "Turning one-time visits into lasting relationships, through community building, member and loyalty programs, and recurring ways to take part.",
+    name: "Relationships",
+    line: "Give them a reason to return.",
+    body: "Community, loyalty and membership that turn visits into habits.",
   },
   {
-    name: "Intelligent infrastructure",
+    name: "Intelligence",
     line: "Make connection scale.",
-    body: "Using data, AI and automation to understand your community, personalize how you reach people, spot what's working and measure the impact.",
+    body: "Data, AI and automation to understand people and measure impact.",
   },
 ];
 
-const FLOW = [
-  "In-person experiences",
-  "Meaningful connections",
-  "Lasting relationships",
-  "Sustainable growth",
-];
+const FLOW = ["Experiences", "Connections", "Relationships", "Growth"];
 
-const OUTCOMES = [
-  { name: "New customers", line: "People who wouldn't have found you otherwise." },
-  { name: "Brand affinity", line: "A brand people feel part of." },
-  { name: "Revenue & retention", line: "Visits that turn into habits." },
-  { name: "Leaner operations", line: "Less manual work behind each gathering." },
-];
+const OUTCOMES = ["New customers", "Brand affinity", "Revenue & retention", "Leaner operations"];
 
 const DRIFT = [
   { src: "/images/independence-day-reforma.jpg", caption: "Mexican Independence Day · CT Reforma" },

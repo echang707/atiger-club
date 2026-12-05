@@ -9,7 +9,9 @@
    Bottom-LEFT on purpose. Bottom-right is where support widgets and
    cookie banners live, and it is also where a thumb rests on mobile —
    an accidental tap sending someone to Discord mid-scroll would be
-   worse than the slightly unusual placement. */
+   worse than the slightly unusual placement.
+
+   Shown on the homepage only. */
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
@@ -25,15 +27,16 @@ export default function DiscordFab() {
   // hero's bottom-left corner holds "Atlanta, GA", right where this button
   // sits, so there it waits until the visitor has scrolled a little.
   useEffect(() => {
-    if (pathname === "/") {
-      const onScroll = () => setShown(window.scrollY > window.innerHeight * 0.3);
-      onScroll();
-      window.addEventListener("scroll", onScroll, { passive: true });
-      return () => window.removeEventListener("scroll", onScroll);
-    }
-    const t = setTimeout(() => setShown(true), 1200);
-    return () => clearTimeout(t);
+    if (pathname !== "/") return;
+    const onScroll = () => setShown(window.scrollY > window.innerHeight * 0.3);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, [pathname]);
+
+  // Homepage only. Every other page has its own job, and the button sat
+  // on top of content there (flyers, the partner wall, the member page).
+  if (pathname !== "/") return null;
 
   return (
     <a
