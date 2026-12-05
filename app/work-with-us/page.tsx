@@ -3,7 +3,7 @@ import WorkWithUsClient from "./WorkWithUsClient";
 
 const TITLE = "Work With Us";
 const DESCRIPTION =
-  "Have an idea for an Atlanta experience — a dinner, a workshop, a service day? Tell Tiger Club about it and we'll work with you to make it happen.";
+  "Tiger Club builds social infrastructure for businesses, organizations and communities: in-person experiences, lasting relationships and smart technology that help people connect and organizations grow.";
 
 export const metadata: Metadata = {
   title: TITLE,
