@@ -1,3 +1,4 @@
+import { eventDate } from "@/lib/events";
 /* Reminders for saved events, worked out in the browser from the
    member's saved event ids + lib/events.ts. No extra table needed:
    "an alert" is simply a saved event happening soon. */
@@ -8,7 +9,7 @@ const DAY = 24 * 60 * 60 * 1000;
 
 /* Whole days from today (local) to the event. 0 = today, negative = past. */
 export function daysUntil(e: TigerEvent, now = new Date()): number {
-  const d = new Date(`${e.date}, 2026`);
+  const d = eventDate(e);
   const today = new Date(now);
   today.setHours(0, 0, 0, 0);
   d.setHours(0, 0, 0, 0);

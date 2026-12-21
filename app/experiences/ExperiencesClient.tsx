@@ -3,18 +3,16 @@
 import { useState, useEffect, useId } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { events, mediums, cities, Medium } from "@/lib/events";
+import { events, mediums, cities, Medium, eventDate, type TigerEvent } from "@/lib/events";
 import { useMember } from "@/components/club/MemberProvider";
 import { getSavedEventIds } from "@/lib/club/supabase";
 import EventRow from "@/components/EventRow";
 
-// The event data carries "Sep 12"-style dates without a year.
-const EVENT_YEAR = 2026;
-
-/* "Sep 12" + EVENT_YEAR → "2026-09-12", built from the date's own local
-   parts so it means the same calendar day on the server and in the browser. */
-function dayKey(date: string): string {
-  const d = new Date(`${date}, ${EVENT_YEAR}`);
+/* "Sep 12" + the event's year → "2026-09-12", built from the date's own
+   local parts so it means the same calendar day on the server and in the
+   browser. */
+function dayKey(e: TigerEvent): string {
+  const d = eventDate(e);
   const mm = String(d.getMonth() + 1).padStart(2, "0");
   const dd = String(d.getDate()).padStart(2, "0");
   return `${d.getFullYear()}-${mm}-${dd}`;
@@ -61,11 +59,11 @@ export default function ExperiencesClient({
   // Sorted explicitly rather than trusting the order of lib/events.ts —
   // editing one event's date used to silently put the list out of sequence.
   const filtered = matches
-    .filter((e) => dayKey(e.date) >= today)
-    .sort((a, b) => dayKey(a.date).localeCompare(dayKey(b.date)));
+    .filter((e) => dayKey(e) >= today)
+    .sort((a, b) => dayKey(a).localeCompare(dayKey(b)));
   const past = matches
-    .filter((e) => dayKey(e.date) < today)
-    .sort((a, b) => dayKey(b.date).localeCompare(dayKey(a.date)));
+    .filter((e) => dayKey(e) < today)
+    .sort((a, b) => dayKey(b).localeCompare(dayKey(a)));
 
   // Group in chronological order under month headers, labeling whichever group matches the current
   // real-world month as "This Month" so the page always opens on what's

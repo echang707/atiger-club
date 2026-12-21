@@ -52,7 +52,7 @@ export default function RsvpPanel({ event }: { event: TigerEvent }) {
           RSVP — join free
         </Link>
         <p className="mt-2 text-center text-xs text-ink/50">
-          {event.price ? `RSVP is free. ${event.price}.` : "Free to RSVP. Takes about 30 seconds."}
+          {event.price && !/^free/i.test(event.price) ? `RSVP is free. ${event.price}.` : "Free to RSVP. Takes about 30 seconds."}
         </p>
       </div>
     );

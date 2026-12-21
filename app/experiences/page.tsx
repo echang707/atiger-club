@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import ExperiencesClient from "./ExperiencesClient";
-import { events, eventSlug, mediums, cities, type Medium } from "@/lib/events";
+import { events, eventSlug, eventYear, mediums, cities, type Medium } from "@/lib/events";
 import { SITE_URL } from "@/lib/seo";
 
 const TITLE = "Atlanta Social Events & Experiences | Tiger Club";
@@ -51,7 +51,7 @@ const eventsJsonLd = {
       "@id": eventPageUrl,
       name: event.title,
       description: event.description,
-      startDate: toIsoDate(event.month, event.day),
+      startDate: toIsoDate(event.month, event.day, String(eventYear(event))),
       eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
       eventStatus: "https://schema.org/EventScheduled",
       location: {

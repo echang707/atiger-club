@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { events, eventSlug, registrationTypeOf, TigerEvent } from "@/lib/events";
+import { events, eventSlug, eventDate, eventYear, registrationTypeOf, TigerEvent } from "@/lib/events";
 import { SITE_URL } from "@/lib/seo";
 import SaveEventButton from "@/components/club/SaveEventButton";
 import RsvpPanel from "@/components/club/RsvpPanel";
@@ -22,7 +22,7 @@ function toIsoDate(month: string, day: string, year = "2026") {
 }
 
 function isPast(event: TigerEvent): boolean {
-  const d = new Date(`${event.date}, 2026`);
+  const d = eventDate(event);
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   return d < today;
@@ -127,7 +127,7 @@ export default function EventPage({
     description: event.description,
     // Date-only ISO string; no machine-readable time is available from the
     // prose `time` field. The timezone is implicitly US Eastern (Atlanta).
-    startDate: toIsoDate(event.month, event.day),
+    startDate: toIsoDate(event.month, event.day, String(eventYear(event))),
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     eventStatus: "https://schema.org/EventScheduled",
     location: {
@@ -246,7 +246,7 @@ export default function EventPage({
                     <dt className="sr-only">Date and time</dt>
                     <dd className="text-[15px] text-ink font-medium">
                       {new Date(`${event.month} 1, 2026`).toLocaleString("en-US", { month: "long" })}{" "}
-                      {event.day}, 2026
+                      {event.day}, {eventYear(event)}
                     </dd>
                     {event.time && <dd className="text-sm text-ink/60">{event.time}</dd>}
                   </div>
@@ -301,7 +301,22 @@ export default function EventPage({
                     </Link>
                   </div>
                 ) : nativeRsvp ? (
-                  <RsvpPanel event={event} />
+                  <>
+                    <RsvpPanel event={event} />
+                    {event.partifulUrl && (
+                      <p className="mt-3 text-center text-[13px] text-ink/55">
+                        or{" "}
+                        <a
+                          href={event.partifulUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-semibold text-ink/70 underline underline-offset-4 hover:text-tiger-text"
+                        >
+                          RSVP on Partiful
+                        </a>
+                      </p>
+                    )}
+                  </>
                 ) : (
                   <a
                     href={primaryHref ?? "https://discord.gg/6u83g4P8Cb"}

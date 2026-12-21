@@ -97,6 +97,11 @@ export type TigerEvent = {
      values that registration, calendar export and history sorting need.
      Both are kept because the display strings are hand-tuned copy. */
   startsAt?: string;
+  /* TEMPORARY: a second way to RSVP while people move over to the site.
+     When set, the event page shows a small "or RSVP on Partiful" link
+     under the site's RSVP button. Delete the values (or this field) to
+     remove it. */
+  partifulUrl?: string;
   endsAt?: string;
   capacity?: number | null;
 
@@ -621,6 +626,47 @@ export const events: TigerEvent[] = [
       "Let's celebrate the holiday season by bringing people together and giving back! Join Tiger Club, Atlanta Global Shapers and Community Bucket for a Holiday Mixer & Canned Food Drive. Come meet new people, enjoy some fun games, and connect with others who care about making Atlanta a better place. Your ticket in? A can of food! Bring at least one non-expired canned food item to donate and help support our local community this holiday season. Space is limited to 50, first come, first served. Hope to see you there!",
     image: "/images/holiday-mixer-canned-drive.jpg",
   },
+  {
+    kind: "collab",
+    presentedBy: "ZenTea",
+    time: "9am – 10:45am",
+    id: "tea-and-tiny-notes",
+    partifulUrl: "https://partiful.com/e/t3VuSArJOYOA4gi3LpqI",
+    startsAt: "2027-01-16T09:00:00-05:00",
+    endsAt: "2027-01-16T10:45:00-05:00",
+    title: "Tea & Tiny Notes",
+    medium: "Eat",
+    city: "Atlanta",
+    date: "Jan 16",
+    month: "JAN",
+    day: "16",
+    location: "ZenTea, Chamblee",
+    address: "5356 Peachtree Rd, Atlanta, GA",
+    price: "$6 for unlimited tea, paid on arrival",
+    description:
+      "Join Tiger Club at ZenTea for a cozy morning of tea tasting and connection. Sip on delicious teas and spread a little kindness by writing small, uplifting notes for others. Enjoy unlimited tastings of six curated teas: Earl Grey de la Crème, Crème Brûlée, Raspberry Hibiscus, Jasmine Rose, Thai Ginger Rooibos and Peach Rooibos. Free RSVP. $6 for unlimited tea, paid on arrival.",
+    image: "/images/tea-tiny-notes.jpg",
+  },
+  {
+    kind: "original",
+    time: "3pm – 5pm",
+    id: "matcha-and-mosaics",
+    partifulUrl: "https://partiful.com/e/2sDtqYiViHvp0uiPPK1l",
+    startsAt: "2027-01-23T15:00:00-05:00",
+    endsAt: "2027-01-23T17:00:00-05:00",
+    title: "Creative Café: Matcha & Mosaics",
+    medium: "Create",
+    city: "Atlanta",
+    date: "Jan 23",
+    month: "JAN",
+    day: "23",
+    location: "San by Kin, Atlanta",
+    address: "4966 Buford Hwy, Atlanta, GA",
+    price: "Free admission",
+    description:
+      "Join Tiger Club for Matcha & Mosaics, a cozy afternoon of creativity and connection at San by Kin. Create your own miniature mountain-inspired mosaic using colorful glass tiles and wooden bases while enjoying matcha, good conversation and new friendships. No artistic experience is needed, and all crafting materials will be provided. Free admission. Limited spots available.",
+    image: "/images/matcha-mosaics.jpg",
+  },
 ];
 
 export type Memory = {
@@ -711,8 +757,15 @@ export const memories: Memory[] = [
    July listings were still showing under "what are you doing this week?". */
 export const EVENT_YEAR = 2026;
 
+/* The display dates ("Jan 16") carry no year. An event with a startsAt
+   takes its year from that; older events without one are all 2026. */
+export function eventYear(e: TigerEvent): number {
+  const y = e.startsAt ? Number(e.startsAt.slice(0, 4)) : NaN;
+  return Number.isFinite(y) && y > 2000 ? y : EVENT_YEAR;
+}
+
 export function eventDate(e: TigerEvent) {
-  return new Date(`${e.date}, ${EVENT_YEAR}`);
+  return new Date(`${e.date}, ${eventYear(e)}`);
 }
 
 /* ---------------------------------------------------------------------
