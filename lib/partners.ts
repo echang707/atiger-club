@@ -17,4 +17,9 @@ export const partners: Partner[] = [
   { name: "Hong Kong Dragon Boat Festival", slug: "hong-kong-dragon-boat-festival-v3", url: "https://www.dragonboatatlanta.com" },
   { name: "Trees Atlanta", slug: "trees-atlanta", url: "https://www.treesatlanta.org" },
   { name: "Community Bucket", slug: "community-bucket", url: "https://communitybucketatl.com/" },
+  { name: "The Bakery Atlanta", slug: "the-bakery-atlanta", url: "https://www.thebakeryatlanta.com" },
+  { name: "Refuge Coffee Co.", slug: "refuge-coffee-co", url: "https://www.refugecoffeeco.com" },
+  { name: "ZenTea", slug: "zentea", url: "https://www.zentea.com" },
+  { name: "San by Kin", slug: "san-by-kin", url: "https://sanbykin.com" },
+  { name: "The Reading Room", slug: "the-reading-room", url: "https://thereadingroomatl.com" },
 ];
