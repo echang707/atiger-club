@@ -109,6 +109,7 @@ export function ClubLink({
    "invalid_input" on signup says nothing about whether the address is
    already registered — see the adapter for why. */
 export const AUTH_MESSAGES: Record<string, string> = {
+  account_exists: "You already have an account with that email.",
   invalid_credentials: "That email and password don't match. Try again?",
   invalid_input: "We couldn't create an account with those details.",
   weak_password: "Passwords need to be at least 8 characters.",

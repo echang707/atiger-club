@@ -142,10 +142,8 @@ function fail(reason: AuthFailure): AuthResult {
   return { ok: false, reason };
 }
 
-/* Supabase reports "user already registered" on signup. We deliberately
-   do NOT pass that through: telling an anonymous visitor which email
-   addresses are members is account enumeration. Both outcomes look the
-   same from outside. */
+/* "User already registered" is passed through as account_exists so the
+   form can send them to log in. */
 function mapSignUpError(message: string): AuthFailure {
   const m = message.toLowerCase();
   // Raised when handle_new_user() throws — the auth insert is rolled
@@ -153,7 +151,7 @@ function mapSignUpError(message: string): AuthFailure {
   if (m.includes("database error")) return "member_record_failed";
   if (m.includes("password")) return "weak_password";
   if (m.includes("rate") || m.includes("too many")) return "rate_limited";
-  if (m.includes("already")) return "invalid_input";
+  if (m.includes("already")) return "account_exists";
   return "unavailable";
 }
 
@@ -175,6 +173,13 @@ export async function signUp(input: SignUpInput): Promise<AuthResult> {
 
   if (error) return fail(mapSignUpError(error.message));
   if (!data.user) return fail("unavailable");
+
+  /* With email confirmation on, Supabase does not error for an address
+     that already has a confirmed account. It returns a stand-in user with
+     no identities and sends no email. That's the signal to say "log in". */
+  if (Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+    return fail("account_exists");
+  }
 
   /* No session means the project has email confirmation switched on.
      The account is created and the trigger has run; we simply cannot

@@ -33,11 +33,11 @@ export type AuthResult =
   | { ok: true; member: null; needsConfirmation: true }
   | { ok: false; reason: AuthFailure };
 
-/* Deliberately coarse. "email already in use" is intentionally NOT a
-   distinct public failure on signup, because reporting it lets anyone
-   enumerate who is a member. The adapter may distinguish internally for
-   logging; the UI shows the same message either way. */
+/* "account_exists" is shown on signup, the way most sign-up forms do it:
+   telling someone "you already have an account, log in" beats leaving
+   them waiting for a confirmation email that is never sent. */
 export type AuthFailure =
+  | "account_exists"
   | "invalid_credentials"
   | "invalid_input"
   | "weak_password"

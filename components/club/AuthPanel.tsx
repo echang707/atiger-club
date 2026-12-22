@@ -53,6 +53,7 @@ function Panel({ initialMode }: { initialMode: Mode }) {
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const [checkEmail, setCheckEmail] = useState(false);
+  const [exists, setExists] = useState(false);
 
   useEffect(() => {
     if (!loading && member) router.replace(next);
@@ -61,6 +62,7 @@ function Panel({ initialMode }: { initialMode: Mode }) {
   function switchTo(m: Mode) {
     setMode(m);
     setError(null);
+    setExists(false);
     setPassword("");
     // Deliberately keeps `email` — someone who typed the wrong mode
     // shouldn't have to retype what they already got right.
@@ -69,6 +71,7 @@ function Panel({ initialMode }: { initialMode: Mode }) {
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+    setExists(false);
 
     if (mode === "join") {
       if (!firstName.trim() || !lastName.trim()) {
@@ -90,6 +93,7 @@ function Panel({ initialMode }: { initialMode: Mode }) {
     if (!res.ok) {
       setPending(false);
       setError(AUTH_MESSAGES[res.reason] ?? AUTH_MESSAGES.unavailable);
+      setExists(res.reason === "account_exists");
       return;
     }
 
@@ -184,6 +188,22 @@ function Panel({ initialMode }: { initialMode: Mode }) {
         {joining ? <FormNote>At least {MIN_PASSWORD} characters.</FormNote> : null}
 
         <FormError>{error}</FormError>
+        {exists && joining ? (
+          <p className="-mt-2 text-[14px] text-ink/70">
+            <button
+              type="button"
+              onClick={() => switchTo("login")}
+              className="organic-underline font-semibold text-ink"
+            >
+              Log in instead
+            </button>{" "}
+            or{" "}
+            <Link href="/forgot-password" className="organic-underline font-semibold text-ink">
+              reset your password
+            </Link>
+            .
+          </p>
+        ) : null}
         <SubmitButton pending={pending}>
           {joining ? "Join free" : "Log in"}
         </SubmitButton>
