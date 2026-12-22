@@ -1274,3 +1274,9 @@ a.pw-tile:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; 
   .pw-grid { flex: 1 1 0; height: 0; min-height: 0; align-content: space-between; justify-content: center; }
   .pw-grid-item { width: calc((100% - 64px) / 5); }
 }
+
+/* Work With Us: the partner wall keeps its natural height beside the
+   longer partnership form (instead of stretching to match it). */
+@media (min-width: 1024px) {
+  .pw-natural .pw-grid { flex: none; height: auto; min-height: 0; align-content: flex-start; }
+}
